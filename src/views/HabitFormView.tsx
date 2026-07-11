@@ -96,7 +96,19 @@ export default function HabitFormView(props: {
   const pickPreset = (id: string) => {
     setPreset(id)
     const p = PRESETS.find((x) => x.id === id)!
-    if (id === 'own') return
+    if (id === 'own') {
+      // Clear untouched preset boilerplate so "My own idea" starts blank.
+      // Anything the user actually typed no longer matches a preset, so it stays.
+      const boilerplate = PRESETS.some(
+        (x) => x.name === values.name && x.tinyWin === values.tinyWin,
+      )
+      if (boilerplate) {
+        const next = { ...values, name: '', tinyWin: '' }
+        setValues(next)
+        scheduleCommit(next)
+      }
+      return
+    }
     const next = { ...values, name: p.name, tinyWin: p.tinyWin, icon: p.icon }
     setValues(next)
     setErrors({})
