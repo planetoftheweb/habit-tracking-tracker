@@ -23,7 +23,7 @@ export default function TodayView({
   const habitsById = new Map(data.habits.map((h) => [h.id, h]))
   const recent = [...data.wins]
     .sort((a, b) => (a.date === b.date ? (a.at < b.at ? 1 : -1) : a.date < b.date ? 1 : -1))
-    .slice(0, 12)
+    .slice(0, 8)
 
   return (
     <div className="today-layout">

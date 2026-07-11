@@ -1003,4 +1003,56 @@ fieldset.form-group {
     position: sticky;
     top: var(--space-8);
   }
+
+  /* Collections wrap into a grid on desktop instead of scrolling sideways
+     (DESIGN.md, Collections & option rows) */
+  .win-group .carousel-track {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+
+  .win-group .carousel-arrows,
+  .today-aside .carousel-arrows {
+    display: none;
+  }
+
+  /* The Recent wins rail stacks the same cards vertically, compact */
+  .today-aside .carousel-track {
+    flex-direction: column;
+    gap: var(--space-2);
+    overflow: visible;
+    scroll-snap-type: none;
+    padding: var(--space-1) 0;
+  }
+
+  .today-aside .win-card {
+    flex: none;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      'icon title'
+      'icon date';
+    column-gap: var(--space-3);
+    row-gap: var(--space-1);
+    align-items: center;
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .today-aside .win-card svg {
+    grid-area: icon;
+  }
+
+  .today-aside .win-card .win-card-title {
+    grid-area: title;
+  }
+
+  .today-aside .win-card .win-card-date {
+    grid-area: date;
+  }
+
+  .today-aside .win-card .win-card-sub {
+    display: none;
+  }
 }

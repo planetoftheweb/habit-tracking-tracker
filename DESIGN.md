@@ -301,8 +301,9 @@ Apply these baseline styles to every UI primitive you generate.
 
 ### Collections & option rows
 
-- Collections of cards (galleries, option pickers, related items) lay out as ONE horizontal row per group: fixed-width cards, native trackpad/touch scrolling with snap points, and paging arrows that appear only when the row actually overflows. Never hijack vertical scroll, and never hide the fact that more exists (let a partial card peek).
-- Whichever layout, every collection in the product uses the SAME one, with the same card component (consistency rule above).
+- On phones and narrow viewports, collections of cards (galleries, option pickers, related items) lay out as ONE horizontal row per group: fixed-width cards, native trackpad/touch scrolling with snap points, and paging arrows that appear only when the row actually overflows. Never hijack vertical scroll, and never hide the fact that more exists (let a partial card peek).
+- On desktop (>=1024px), a group may instead wrap into a grid that fills the available width, and a narrow side rail may stack the same cards vertically in a compact form. Prefer wrapping over horizontal scrolling on desktop whenever the content fits; arrows disappear with the overflow.
+- Whichever layout, every collection in the product uses the SAME card component (consistency rule above); the layout adapts per viewport, the card component does not fork.
 
 ### Loading & layout stability
 
