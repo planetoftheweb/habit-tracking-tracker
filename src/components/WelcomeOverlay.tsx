@@ -13,7 +13,10 @@ export default function WelcomeOverlay({ onDismiss }: { onDismiss: () => void })
   return (
     <aside className="welcome" aria-label="Welcome">
       <div>
-        <p>Tiny wins beat big streaks. Tap a habit tile and collect your first one.</p>
+        <p>
+          Tiny wins beat big streaks. We set up a sample habit with a few practice wins, tap
+          its tile to log a real one.
+        </p>
         <button
           type="button"
           className="btn btn-secondary"
