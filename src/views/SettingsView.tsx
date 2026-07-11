@@ -78,7 +78,11 @@ export default function SettingsView({
                     {h.tinyWin} · {windowLabel(h.window)} check-in
                   </span>
                 </span>
-                <a className="btn btn-ghost" href={`#/edit/${h.id}`}>
+                <a
+                  className="btn btn-ghost"
+                  href={`#/edit/${h.id}`}
+                  aria-label={`Edit ${h.name}`}
+                >
                   Edit
                 </a>
               </div>
