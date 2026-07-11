@@ -68,6 +68,8 @@ export default function App() {
     const done = data.wins.some((w) => w.habitId === habit.id && w.date === t)
     update((d) => ({
       ...d,
+      // Logging a first win means the welcome coaching did its job
+      seenWelcome: done ? d.seenWelcome : true,
       wins: done
         ? d.wins.filter((w) => !(w.habitId === habit.id && w.date === t))
         : [...d.wins, { habitId: habit.id, date: t, at: new Date().toISOString() }],
