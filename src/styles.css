@@ -445,8 +445,10 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
+  /* 44px hit area, negative margins keep the pill visually compact */
+  width: 44px;
+  height: 44px;
+  margin: -12px -10px;
   padding: 0;
   border: none;
   background: transparent;
