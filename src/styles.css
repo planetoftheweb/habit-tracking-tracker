@@ -268,6 +268,35 @@ button {
   background: color-mix(in srgb, var(--success) 8%, var(--surface));
 }
 
+/* The "open slot" tile: same footprint as a habit tile, so free capacity
+   reads as designed space instead of emptiness */
+.tile-add {
+  justify-content: center;
+  border: 2px dashed var(--border);
+  background: transparent;
+  text-decoration: none;
+  color: inherit;
+}
+
+.tile-add:hover {
+  border-color: var(--primary);
+}
+
+.tile-add .tile-win {
+  margin-top: 0;
+}
+
+.tile-add-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  background: var(--cta);
+  color: #2a2520;
+}
+
 .tile-icon {
   display: inline-flex;
   padding: var(--space-2);
@@ -918,6 +947,35 @@ fieldset.form-group {
     grid-template-columns: minmax(0, 2fr) minmax(320px, 1fr);
     gap: var(--space-8);
     align-items: start;
+  }
+
+  /* Cap tile width so one lonely habit doesn't stretch into a plank,
+     and give tiles a cozier scale on big screens */
+  .tile-grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 340px));
+  }
+
+  .tile {
+    min-height: 200px;
+  }
+
+  /* Header uses the width: greeting left, win count right */
+  .view-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--space-6);
+    align-items: center;
+  }
+
+  .view-head > h1,
+  .view-head .view-sub {
+    grid-column: 1;
+  }
+
+  .view-head .win-count {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin-top: 0;
   }
 
   .today-aside {

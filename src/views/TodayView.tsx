@@ -33,30 +33,33 @@ export default function TodayView({
           <p className="view-sub">{sub}</p>
           <WinCount count={data.wins.length} />
         </header>
-        {data.habits.length === 0 ? (
-          <p className="empty-hint">Your habit tiles will live here. Add one to get going.</p>
-        ) : (
-          <div className="tile-grid">
-            {data.habits.map((h) => (
-              <HabitTile
-                key={h.id}
-                habit={h}
-                done={doneToday.has(h.id)}
-                onToggle={() => onToggleWin(h)}
-              />
-            ))}
-          </div>
-        )}
-        {atLimit ? (
+        <div className="tile-grid">
+          {data.habits.map((h) => (
+            <HabitTile
+              key={h.id}
+              habit={h}
+              done={doneToday.has(h.id)}
+              onToggle={() => onToggleWin(h)}
+            />
+          ))}
+          {!atLimit && (
+            <a className="tile tile-add" href="#/new">
+              <span className="tile-add-icon">
+                <Plus size={24} strokeWidth={2} aria-hidden />
+              </span>
+              <span className="tile-name">Add a habit</span>
+              <span className="tile-win">
+                {FREE_HABIT_LIMIT - data.habits.length} of {FREE_HABIT_LIMIT} slots open
+              </span>
+            </a>
+          )}
+        </div>
+        {atLimit && (
           <p className="limit-note">
             <Info size={16} strokeWidth={1.75} aria-hidden />
             Your three habit slots are full. Free plans hold three habits, so remove one in
             Settings if you'd like room for a new one.
           </p>
-        ) : (
-          <a className="btn btn-cta" href="#/new">
-            <Plus size={16} strokeWidth={2} aria-hidden /> Add a habit
-          </a>
         )}
       </section>
       <aside className="today-aside" aria-label="Recent wins">
